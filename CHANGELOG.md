@@ -6,11 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-The invoice and the delivery note print the notes the shop wrote for the customer. Needs Thelia core 3.5.0, whose Twig function `order_customer_notes` reads them: with an older core the two documents fail to render.
+The invoice and the delivery note print the notes the shop wrote for the customer, and the invoice prints every payment part of an order. Needs Thelia core 3.5.0, whose Twig function `order_customer_notes` reads the notes and whose `order_payment_part` loop lists the payment parts: with an older core the two documents fail to render.
 
 ### Added
 - The invoice prints the notes of the order that an administrator marked visible to the customer, under the delivery module, and the delivery note prints them in a block of their own after the delivery module. Nothing is printed for an order without such a note; an internal note is never printed. The text keeps its line breaks and is escaped.
 - The label "Notes:" in English, French, German, Spanish, Italian, Dutch, Hungarian, Russian, Turkish and Persian (`translations/` and, where the language has one, `I18n/`); the other languages fall back to English.
+- The label "Paid by %module%" in German, English, Spanish, French, Italian and Dutch.
+
+### Changed
+- The invoice prints every instant means that paid part of the order, read from the payment parts of the core: a credit note keeps its line with its number, and any other means (the customer credit of CreditAccount, a gift card) gets a line "Paid by" with its module and amount. The line "Balance paid by" gives the amount of the primary part, so it is right when an order is paid by a credit note and another means together. The total does not change, and an order paid with one payment module prints the invoice it always printed.
+- The package requires `thelia/core` `^3.5`.
 
 ## [1.5.0] 2026-11-19
 
