@@ -17,6 +17,9 @@ The invoice and the delivery note print the notes the shop wrote for the custome
 - The invoice prints every instant means that paid part of the order, read from the payment parts of the core: a credit note keeps its line with its number, and any other means (the customer credit of CreditAccount, a gift card) gets a line "Paid by" with its module and amount. The line "Balance paid by" gives the amount of the primary part, so it is right when an order is paid by a credit note and another means together. The total does not change, and an order paid with one payment module prints the invoice it always printed.
 - The package requires `thelia/core` `^3.5`.
 
+### Changed
+- The credit note writes the quantity of a line as the order sold it, with its decimals and its unit ("1,25 kg" in French, "2" for a line sold by the piece), through the `format_quantity` filter, as the invoice does. The decimals and the unit come from the `credit-note-detail` loop of CreditNote 5.1; with an older CreditNote the quantity is written as a whole number, as before.
+
 ## [1.5.0] 2026-11-19
 
 The invoice and the delivery note show the components of a product bundle. Needs Thelia core 3.4, which stores bundles (`LINE_TYPE` and `PARENT` on the `order_product` loop).
